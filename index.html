@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VENTRO — Live Elegant | Premium E-commerce</title>
+  <meta name="description" content="VENTRO — one store, everything you love. Premium fashion, watches, footwear, bags and electronics." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+  <!-- Ventro styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="top-bar-track">
+        <span><i class="bi bi-truck"></i> Free Delivery on orders above ₹999</span>
+        <span><i class="bi bi-arrow-counterclockwise"></i> 30 Days Easy Returns</span>
+        <span><i class="bi bi-shield-check"></i> 10% Instant Discount on Prepaid Orders</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg ventro-navbar sticky-top">
+    <div class="container-fluid px-3 px-lg-5">
+      <a class="navbar-brand" href="#home" data-testid="brand-logo">
+        <span class="brand-mark">V</span>
+        <span class="brand-word">
+          <span class="brand-name">VENTRO</span>
+          <span class="brand-tag">LIVE ELEGANT</span>
+        </span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-lg-4 gap-lg-1">
+          <li class="nav-item"><a class="nav-link nav-pill active" href="#home" data-nav="home" data-testid="nav-home">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-pill" href="#shop" data-nav="shop" data-testid="nav-shop">Shop</a></li>
+          <li class="nav-item"><a class="nav-link nav-pill" href="#collections" data-nav="collections" data-testid="nav-collections">Collections</a></li>
+          <li class="nav-item"><a class="nav-link nav-pill" href="#categories" data-nav="categories" data-testid="nav-categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link nav-pill" href="#brands" data-nav="brands" data-testid="nav-brands">Brands</a></li>
+          <li class="nav-item"><a class="nav-link nav-pill" href="#new-arrivals" data-nav="new" data-testid="nav-new">New Arrivals</a></li>
+          <li class="nav-item"><a class="nav-link nav-pill" href="#offers" data-nav="offers" data-testid="nav-offers">Offers</a></li>
+        </ul>
+
+        <div class="nav-search flex-grow-1 me-lg-3">
+          <i class="bi bi-search"></i>
+          <input type="text" id="searchInput" placeholder="Search for products, brands and more" autocomplete="off" data-testid="search-input" />
+          <button id="searchBtn" class="btn-search" data-testid="search-btn"><i class="bi bi-arrow-right"></i></button>
+          <div class="search-suggest" id="searchSuggest"></div>
+        </div>
+
+        <div class="nav-icons d-flex align-items-center gap-3">
+          <button class="icon-btn" id="accountBtn" data-testid="account-btn">
+            <i class="bi bi-person"></i>
+            <span class="icon-label" id="accountLabel">Account</span>
+          </button>
+          <button class="icon-btn" id="wishlistBtn" data-testid="wishlist-btn">
+            <i class="bi bi-heart"></i>
+            <span class="icon-label">Wishlist</span>
+            <span class="badge-count" id="wishlistCount">0</span>
+          </button>
+          <button class="icon-btn" id="cartBtn" data-testid="cart-btn">
+            <i class="bi bi-bag"></i>
+            <span class="icon-label">Cart</span>
+            <span class="badge-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Category Navigation -->
+  <div class="cat-nav">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="cat-nav-scroll" id="catNavScroll">
+        <button class="cat-chip active" data-cat="all" data-testid="cat-all"><i class="bi bi-stars"></i><span>For You</span></button>
+        <button class="cat-chip" data-cat="Fashion" data-testid="cat-fashion"><i class="bi bi-bag-heart"></i><span>Fashion</span></button>
+        <button class="cat-chip" data-cat="Mobiles" data-testid="cat-mobiles"><i class="bi bi-phone"></i><span>Mobiles</span></button>
+        <button class="cat-chip" data-cat="Electronics" data-testid="cat-electronics"><i class="bi bi-laptop"></i><span>Electronics</span></button>
+        <button class="cat-chip" data-cat="Beauty" data-testid="cat-beauty"><i class="bi bi-flower1"></i><span>Beauty</span></button>
+        <button class="cat-chip" data-cat="Home" data-testid="cat-home"><i class="bi bi-house-door"></i><span>Home</span></button>
+        <button class="cat-chip" data-cat="Appliances" data-testid="cat-appliances"><i class="bi bi-tv"></i><span>Appliances</span></button>
+        <button class="cat-chip" data-cat="Toys" data-testid="cat-toys"><i class="bi bi-balloon-heart"></i><span>Toys &amp; Baby</span></button>
+        <button class="cat-chip" data-cat="Food" data-testid="cat-food"><i class="bi bi-egg-fried"></i><span>Food &amp; Health</span></button>
+        <button class="cat-chip" data-cat="Sports" data-testid="cat-sports"><i class="bi bi-trophy"></i><span>Sports &amp; Fitness</span></button>
+        <button class="cat-chip" data-cat="Furniture" data-testid="cat-furniture"><i class="bi bi-lamp"></i><span>Furniture</span></button>
+        <button class="cat-chip" data-cat="Books" data-testid="cat-books"><i class="bi bi-book"></i><span>Books</span></button>
+        <button class="cat-chip" data-cat="Automotive" data-testid="cat-auto"><i class="bi bi-bicycle"></i><span>Automotive</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Slider -->
+  <section class="hero-wrap" id="home">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="hero-shell">
+        <div class="hero-slide" id="heroSlide">
+          <div class="hero-left">
+            <span class="hero-badge" id="heroBadge">NEW COLLECTION</span>
+            <h1 class="hero-heading" id="heroHeading">
+              One store, <span class="highlight">everything</span><br />you love.
+            </h1>
+            <p class="hero-desc" id="heroDesc">From everyday products to the latest tech, VENTRO stocks what a home actually runs on. Curated. Genuine. Delivered.</p>
+            <div class="hero-actions">
+              <button class="btn-primary-ventro" id="heroShopBtn" data-testid="hero-shop-btn">Shop Collection <i class="bi bi-arrow-right"></i></button>
+              <button class="btn-ghost-ventro" id="heroExploreBtn" data-testid="hero-explore-btn">Explore Now</button>
+            </div>
+            <div class="hero-social-proof">
+              <div class="avatar-stack">
+                <img src="https://i.pravatar.cc/60?img=32" alt="" />
+                <img src="https://i.pravatar.cc/60?img=47" alt="" />
+                <img src="https://i.pravatar.cc/60?img=12" alt="" />
+                <img src="https://i.pravatar.cc/60?img=5" alt="" />
+              </div>
+              <div class="proof-text">
+                <strong>50K+</strong> Happy Customers
+              </div>
+              <div class="proof-rating">
+                <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <div><strong>4.9/5</strong> <span class="text-muted">(2.3K Reviews)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-product-card">
+              <span class="hero-product-badge" id="heroProductBadge">NEW</span>
+              <div class="hero-product-info">
+                <h3 id="heroProductName">Airvolt X1</h3>
+                <p id="heroProductCategory">Performance Sneakers</p>
+                <div class="hero-product-price" id="heroProductPrice">₹6,999</div>
+                <button class="btn-view-details" id="heroProductBtn" data-testid="hero-product-view">View Details</button>
+              </div>
+            </div>
+            <img class="hero-product-img" id="heroProductImg" src="" alt="Product" />
+          </div>
+
+          <button class="slider-arrow prev" id="heroPrev" data-testid="hero-prev"><i class="bi bi-chevron-left"></i></button>
+          <button class="slider-arrow next" id="heroNext" data-testid="hero-next"><i class="bi bi-chevron-right"></i></button>
+
+          <div class="slider-dots" id="heroDots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="services-grid">
+        <div class="service"><i class="bi bi-truck"></i><div><h5>Free Shipping</h5><p>On orders above ₹999</p></div></div>
+        <div class="service"><i class="bi bi-arrow-counterclockwise"></i><div><h5>Easy Returns</h5><p>30 Days Return</p></div></div>
+        <div class="service"><i class="bi bi-shield-lock"></i><div><h5>Secure Payment</h5><p>100% Secure Checkout</p></div></div>
+        <div class="service"><i class="bi bi-headset"></i><div><h5>24/7 Support</h5><p>We're here to help</p></div></div>
+        <div class="service"><i class="bi bi-patch-check"></i><div><h5>Genuine Products</h5><p>Verified Listings</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section class="section" id="shop">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">BEST SELLERS</h2>
+          <p class="section-sub">Our most loved products.</p>
+        </div>
+        <a href="#new-arrivals" class="section-link">View All <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="product-grid" id="bestSellersGrid"></div>
+    </div>
+  </section>
+
+  
+  <!-- New Arrivals -->
+  <section class="section" id="new-arrivals">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">NEW ARRIVALS</h2>
+          <p class="section-sub">Fresh arrivals for you.</p>
+        </div>
+        <a href="#shop" class="section-link">View All <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="product-grid" id="newArrivalsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Shop By Category -->
+  <section class="section" id="categories">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">SHOP BY CATEGORY</h2>
+          <p class="section-sub">Explore by what you love.</p>
+        </div>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="section" id="collections">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">COLLECTIONS</h2>
+          <p class="section-sub">Handpicked drops from our stylists.</p>
+        </div>
+      </div>
+      <div class="collection-grid" id="collectionGrid"></div>
+    </div>
+  </section>
+
+  <!-- Promo banners -->
+  <section class="section promo-section">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="promo-grid">
+        <div class="promo-card promo-1">
+          <div class="promo-content">
+            <span class="promo-kicker">LIMITED TIME OFFER</span>
+            <h3>Summer '26<br />Exclusive Drop</h3>
+            <p>Up to 40% Off</p>
+            <a href="#offers" class="btn-primary-ventro small" data-testid="promo-shop-now">Shop Now <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="promo-card promo-2">
+          <div class="promo-content dark">
+            <span class="promo-kicker light">NEW COLLECTION</span>
+            <h3>Sneakers that<br />move you</h3>
+            <p>Unmatched comfort. Unstoppable style.</p>
+            <a href="#" class="btn-primary-ventro small" data-filter-cat="Footwear" data-testid="promo-shop-sneakers">Shop Sneakers <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="promo-card promo-3">
+          <div class="promo-content">
+            <span class="promo-kicker">PREMIUM BAGS</span>
+            <h3>Premium bags<br />for every you</h3>
+            <p>Timeless design. Everyday luxury.</p>
+            <a href="#" class="btn-primary-ventro small" data-filter-cat="Bags" data-testid="promo-shop-bags">Shop Bags <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <section class="stats-strip">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="stats-row">
+        <div class="stat"><i class="bi bi-people"></i><div><strong>25K+</strong><span>Happy Customers</span></div></div>
+        <div class="stat"><i class="bi bi-star-fill"></i><div><strong>4.9/5</strong><span>Average Rating</span></div></div>
+        <div class="stat"><i class="bi bi-bag-check"></i><div><strong>500K+</strong><span>Products Sold</span></div></div>
+        <div class="stat"><i class="bi bi-shield-check"></i><div><strong>100%</strong><span>Secure Checkout</span></div></div>
+        <div class="stat"><i class="bi bi-award"></i><div><strong>7+ YRS</strong><span>Of Trust</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section class="section brands-section" id="brands">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="section-head text-center d-block">
+        <h2 class="section-title text-center">TRUSTED BY TOP BRANDS</h2>
+        <p class="section-sub text-center">Click a brand to explore their catalog.</p>
+      </div>
+      <div class="brand-row" id="brandRow"></div>
+    </div>
+  </section>
+
+  <!-- Filtered results panel (hidden by default) -->
+  <section class="section filter-results" id="filterResults" hidden>
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="filterTitle">RESULTS</h2>
+          <p class="section-sub" id="filterSub"></p>
+        </div>
+        <button class="btn-ghost-ventro" id="clearFilterBtn" data-testid="clear-filter"><i class="bi bi-arrow-left"></i> Back to All Products</button>
+      </div>
+      <div class="product-grid" id="filterGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <i class="bi bi-search"></i>
+        <h4>No products found</h4>
+        <p>Try a different search or category.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="brand-mark">V</span>
+            <span class="brand-word">
+              <span class="brand-name">VENTRO</span>
+              <span class="brand-tag">LIVE ELEGANT</span>
+            </span>
+          </div>
+          <p class="footer-desc">Premium products for modern living — fashion, electronics, home essentials, curated for a better life. Shop smart, live elegant.</p>
+          <div class="social">
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>SHOP</h5>
+          <ul>
+            <li><a href="#shop">All Products</a></li>
+            <li><a href="#" data-filter-cat="Fashion">Men</a></li>
+            <li><a href="#" data-filter-cat="Fashion">Women</a></li>
+            <li><a href="#" data-filter-cat="Footwear">Footwear</a></li>
+            <li><a href="#" data-filter-cat="Watches">Watches</a></li>
+            <li><a href="#" data-filter-cat="Bags">Bags</a></li>
+            <li><a href="#" data-filter-cat="Accessories">Accessories</a></li>
+            <li><a href="#" data-filter-cat="Electronics">Electronics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>COMPANY</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>HELP</h5>
+          <ul>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Payment Options</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>CUSTOMER SERVICE</h5>
+          <ul class="contact-list">
+            <li><i class="bi bi-telephone"></i> +91 73506 43274</li>
+            <li><i class="bi bi-envelope"></i> abhi@ventro.com</li>
+            <li><i class="bi bi-clock"></i> Mon – Sat: 10:00 AM – 7:00 PM</li>
+            <li><i class="bi bi-geo-alt"></i> Pune, Maharashtra, India</li>
+          </ul>
+        </div>
+        <div class="footer-col newsletter">
+          <h5>NEWSLETTER</h5>
+          <p>Join the VENTRO community. Subscribe for exclusive drops &amp; offers.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email" required data-testid="newsletter-email" />
+            <button type="submit" data-testid="newsletter-submit">SUBSCRIBE</button>
+          </form>
+          <div class="payments">
+            <span>VISA</span><span>MC</span><span>UPI</span><span>RuPay</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 VENTRO Retail Pvt. Ltd. All Rights Reserved.</div>
+        <div class="foot-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Return Policy</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Details Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content ventro-modal">
+        <button type="button" class="btn-close ventro-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-body p-0">
+          <div class="pd-wrap">
+            <div class="pd-image"><img id="pdImage" src="" alt="" /></div>
+            <div class="pd-info">
+              <span class="pd-cat" id="pdCategory"></span>
+              <h3 id="pdName"></h3>
+              <div class="pd-rating" id="pdRating"></div>
+              <div class="pd-price-row">
+                <span class="pd-price" id="pdPrice"></span>
+                <span class="pd-oldprice" id="pdOldPrice"></span>
+                <span class="pd-discount" id="pdDiscount"></span>
+              </div>
+              <p class="pd-desc" id="pdDesc"></p>
+              <div class="pd-block">
+                <label>Color</label>
+                <div class="color-swatches" id="pdColors"></div>
+              </div>
+              <div class="pd-block">
+                <label>Size</label>
+                <div class="size-options" id="pdSizes"></div>
+              </div>
+              <div class="pd-block">
+                <label>Quantity</label>
+                <div class="qty-selector">
+                  <button id="pdQtyMinus" data-testid="pd-qty-minus">−</button>
+                  <span id="pdQty">1</span>
+                  <button id="pdQtyPlus" data-testid="pd-qty-plus">+</button>
+                </div>
+              </div>
+              <div class="pd-actions">
+                <button class="btn-primary-ventro" id="pdAddCart" data-testid="pd-add-cart"><i class="bi bi-bag-plus"></i> Add to Cart</button>
+                <button class="btn-ghost-ventro" id="pdAddWishlist" data-testid="pd-add-wishlist"><i class="bi bi-heart"></i> Wishlist</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Offcanvas -->
+  <div class="offcanvas offcanvas-end ventro-offcanvas" tabindex="-1" id="cartCanvas">
+    <div class="offcanvas-header">
+      <h5><i class="bi bi-bag"></i> Your Cart <span class="tiny" id="cartHeadCount">(0)</span></h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cartList" class="cart-list"></div>
+      <div class="empty-canvas" id="cartEmpty">
+        <i class="bi bi-bag"></i>
+        <p>Your cart is empty.</p>
+      </div>
+    </div>
+    <div class="offcanvas-footer" id="cartFooter">
+      <div class="cart-total-row"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+      <div class="cart-total-row"><span>Shipping</span><strong>FREE</strong></div>
+      <div class="cart-total-row total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <div class="cart-btn-row">
+        <button class="btn-ghost-ventro" id="clearCartBtn" data-testid="clear-cart">Clear Cart</button>
+        <button class="btn-primary-ventro" id="checkoutBtn" data-testid="checkout-btn">Checkout <i class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Offcanvas -->
+  <div class="offcanvas offcanvas-end ventro-offcanvas" tabindex="-1" id="wishlistCanvas">
+    <div class="offcanvas-header">
+      <h5><i class="bi bi-heart"></i> Your Wishlist <span class="tiny" id="wlHeadCount">(0)</span></h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="wishlistItems" class="cart-list"></div>
+      <div class="empty-canvas" id="wishlistEmpty">
+        <i class="bi bi-heart"></i>
+        <p>No items in wishlist yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Modal -->
+  <div class="modal fade" id="accountModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content ventro-modal">
+        <button type="button" class="btn-close ventro-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-body">
+          <div id="accountLogged" hidden>
+            <div class="acc-head">
+              <div class="acc-avatar"><i class="bi bi-person-fill"></i></div>
+              <div>
+                <h5 id="accUserName">Hi, User</h5>
+                <span id="accUserEmail">user@ventro.com</span>
+              </div>
+            </div>
+            <ul class="acc-menu">
+              <li><i class="bi bi-person"></i> My Profile</li>
+              <li><i class="bi bi-box-seam"></i> My Orders</li>
+              <li><i class="bi bi-heart"></i> Wishlist</li>
+              <li><i class="bi bi-geo-alt"></i> Saved Addresses</li>
+              <li><i class="bi bi-gear"></i> Account Settings</li>
+            </ul>
+            <button class="btn-primary-ventro w-100" id="logoutBtn" data-testid="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+          </div>
+          <div id="accountForm">
+            <h4 class="acc-title">VENTRO ACCOUNT</h4>
+            <p class="acc-sub">Sign in to shop faster, track orders and enjoy exclusive drops.</p>
+            <form id="loginForm">
+              <div class="mb-3">
+                <label>Email / Mobile</label>
+                <input type="text" required id="loginEmail" data-testid="login-email" placeholder="you@example.com" />
+              </div>
+              <div class="mb-3">
+                <label>Password</label>
+                <input type="password" required id="loginPassword" data-testid="login-password" placeholder="••••••••" />
+              </div>
+              <button type="submit" class="btn-primary-ventro w-100" data-testid="login-btn">LOGIN <i class="bi bi-arrow-right"></i></button>
+            </form>
+            <div class="acc-links">
+              <a href="#">Create Account</a>
+              <a href="#">Forgot Password?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastRoot"></div>
+
+  <!-- Bootstrap Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Ventro script -->
+  <script src="script.js"></script>
+</body>
+</html>
