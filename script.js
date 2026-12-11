@@ -1,57 +1,45 @@
 /* =========================================================
    VENTRO – Live Elegant
-   Vanilla JS + Bootstrap 5
+   Vanilla JS + Bootstrap 5 + Public REST API Integration
    Sections:
-   1. Product Data
-   2. Hero Slider
-   3. Product Rendering (Best Sellers / New Arrivals)
-   4. Category Grid & Filtering
-   5. Collections & Filtering
-   6. Brands & Filtering
-   7. Search
-   8. Product Details Modal
-   9. Cart
-   10. Wishlist
-   11. Account Login
-   12. Local Storage
-   13. Toast Notifications
-   14. Category Nav + Nav bindings
+1. Product Data & Live Catalog Fetch
+2. Hero Slider
+3. Product Rendering (Best Sellers / New Arrivals)
+4. Category Grid & Filtering
+5. Collections & Filtering
+6. Brands & Filtering
+7. Search
+8. Product Details Modal
+9. Cart
+10. Wishlist
+11. Account Login
+12. Local Storage
+13. Toast Notifications
+14. Category Nav + Nav bindings
 ========================================================= */
 
 /* -------------------- 1. Product Data -------------------- */
-const products = [
-
- {
-   id: 1,
-   name: "Samsung Galaxy S25 Ultra 5G",
-
-  category: "Mobiles",
-
-  brand: "Samsung",
-
-  collection: "Premium Tech Collection",
-
-  price: 91990,
-
-  oldPrice: 129999,
-
-  rating: 4.8,
-
-  reviews: 2860,
-
-  badge: "29% OFF",
+const STATIC_PRODUCTS = [
+  {
+    id: 1,
+    name: "Samsung Galaxy S25 Ultra 5G",
+    category: "Mobiles",
+    brand: "Samsung",
+    collection: "Premium Tech Collection",
+    price: 91990,
+    oldPrice: 129999,
+    rating: 4.8,
+    reviews: 2860,
+    badge: "29% OFF",
     image:
       "https://rukminim2.flixcart.com/image/1280/1280/xif0q/mobile/t/d/o/-original-imahgfmztybfugwr.jpeg?q=90",
     description:
-    "Samsung Galaxy S25 Ultra 5G with Titanium Black finish, 256GB storage and 12GB RAM, designed for premium performance and everyday productivity.",
-
-  colors: ["#1c1c1c"],
-
-  sizes: ["256GB"],
-  bestSeller: true
-},
-
-{
+      "Samsung Galaxy S25 Ultra 5G with Titanium Black finish, 256GB storage and 12GB RAM, designed for premium performance and everyday productivity.",
+    colors: ["#1c1c1c"],
+    sizes: ["256GB"],
+    bestSeller: true,
+  },
+  {
     id: 2,
     name: "Luxe Chrono Watch",
     category: "Watches",
@@ -70,7 +58,6 @@ const products = [
     sizes: ["One Size"],
     bestSeller: true,
   },
-
   {
     id: 3,
     name: "Urban Leather Backpack",
@@ -90,7 +77,6 @@ const products = [
     sizes: ["One Size"],
     bestSeller: true,
   },
-
   {
     id: 4,
     name: "SoundMax Over-Ear",
@@ -110,75 +96,49 @@ const products = [
     sizes: ["One Size"],
     bestSeller: true,
   },
-     {
+  {
     id: 5,
-  name: "Cetaphil Oily Skin Cleanser Face Wash",
-
-  category: "Beauty",
-
-  brand: "Cetaphil",
-
-  collection: "Beauty Collection",
-
-  price: 563,
-
-  oldPrice: 749,
-
-  rating: 4.6,
-
-  reviews: 2140,
-
-  badge: "25% OFF",
-
-  image: "https://rukminim2.flixcart.com/image/1280/1280/xif0q/face-wash/g/2/v/-enriched-transparent-original-imahgmzgdgjytsep.png?q=90",
-
-  description:
-    "Gentle face cleanser for oily skin that helps remove excess oil and impurities while keeping the skin feeling fresh.",
-
-  colors: ["#ffffff"],
-
-  sizes: ["118 ml"],
-
-  bestSeller: true
-
+    name: "Cetaphil Oily Skin Cleanser Face Wash",
+    category: "Beauty",
+    brand: "Cetaphil",
+    collection: "Beauty Collection",
+    price: 563,
+    oldPrice: 749,
+    rating: 4.6,
+    reviews: 2140,
+    badge: "25% OFF",
+    image:
+      "https://rukminim2.flixcart.com/image/1280/1280/xif0q/face-wash/g/2/v/-enriched-transparent-original-imahgmzgdgjytsep.png?q=90",
+    description:
+      "Gentle face cleanser for oily skin that helps remove excess oil and impurities while keeping the skin feeling fresh.",
+    colors: ["#ffffff"],
+    sizes: ["118 ml"],
+    bestSeller: true,
   },
-
-    {
+  {
     id: 6,
-   name: "RED TAPE Football Shoes For Men",
-
-  category: "Footwear ",
-
-  brand: "RED TAPE",
-
-  collection: "Sports Collection",
-
-  price: 1072,
-
-  oldPrice: 6699,
-
-  rating: 4.5,
-
-  reviews: 1250,
-
-  badge: "84% OFF",
-
-  image: "https://rukminim2.flixcart.com/image/1280/1280/xif0q/shoe/1/b/u/-watermarked-original-imahnsbnmvyd2gdn.jpeg?q=90",
-
-  description:
-    "Men's football shoes in a stylish White and Grey combination, designed for comfort, grip and an active sports experience.",
-
-  colors: ["#ffffff", "#808080"],
-
-  sizes: ["7", "8", "9", "10", "11"],
-
-  bestSeller: true
+    name: "RED TAPE Football Shoes For Men",
+    category: "Footwear",
+    brand: "RED TAPE",
+    collection: "Sports Collection",
+    price: 1072,
+    oldPrice: 6699,
+    rating: 4.5,
+    reviews: 1250,
+    badge: "84% OFF",
+    image:
+      "https://rukminim2.flixcart.com/image/1280/1280/xif0q/shoe/1/b/u/-watermarked-original-imahnsbnmvyd2gdn.jpeg?q=90",
+    description:
+      "Men's football shoes in a stylish White and Grey combination, designed for comfort, grip and an active sports experience.",
+    colors: ["#ffffff", "#808080"],
+    sizes: ["7", "8", "9", "10", "11"],
+    bestSeller: true,
   },
   {
     id: 7,
     name: "Premium Men's Kurta",
     category: "Fashion",
-    brand: "sangria ",
+    brand: "Sangria",
     collection: "Streetwear Collection",
     price: 2999,
     oldPrice: 5999,
@@ -187,181 +147,126 @@ const products = [
     badge: "SALE",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiNireFiN13wanXDBMKKuEH9hBM4PXBsJmY-GpKGFqcg&s=10",
-
-  description:
-    "Premium men's kurta with elegant design, comfortable fabric and a stylish ethnic look.",
-  colors: ["#1c1712", "#c99a63", "#f6efe4"],
-  sizes: ["S", "M", "L", "XL", "XXL"],
-  bestSeller: true
-  },
-    {
-    id: 8,
-  name: "Godrej 1.5 Ton 4 Star Split Inverter AC",
-  category: "APPLIANCES",
-  brand: "Godrej",
-  collection: "Home Appliances Collection",
-  price: 33990,
-  oldPrice: 50600,
-  rating: 4.5,
-  reviews: 1240,
-  badge: "33% OFF",
-  image: "https://rukminim2.flixcart.com/image/1280/1280/xif0q/air-conditioner-new/k/f/3/-original-imahhve3qjt5rpsb.jpeg?q=90",
-  description:
-    "Godrej 1.5 Ton 4 Star Split Inverter AC with 5-in-1 convertible cooling, AI-powered technology, heavy-duty cooling up to 52°C and i-Sense technology.",
-  colors: ["#ffffff"],
-  sizes: ["1.5 Ton"],
-  bestSeller: true,
-  specifications: {
-    capacity: "1.5 Ton",
-    energyRating: "4 Star",
-    type: "Split Inverter AC",
-    cooling: "Heavy Duty Cooling up to 52°C",
-    modes: "5-in-1 Convertible",
-    technology: "AI Powered",
-    sensor: "i-Sense Technology",
-    color: "White",
-    model: "AC 1.5T EC HIC 18J4TG WA"
-  }
-  },
- {
-    id: 9,
-    name: "Attache Carbon Steel Collapsible Wardrobe",
-
-  category: "Furniture",
-
-  brand: "Attache",
-
-  collection: "Home & Living Collection",
-
-  price: 721,
-
-  oldPrice: 3999,
-
-  rating: 4.3,
-
-  reviews: 850,
-
-  badge: "82% OFF",
-
-  image: "https://rukminim2.flixcart.com/image/1280/1280/xif0q/collapsible-wardrobe/a/z/q/11-carbon-steel-51-3-at-3-door-grey-attache-grey-26-original-imahpz3cefxer64w.jpeg?q=90",
-
-  description:
-    "Carbon steel collapsible wardrobe with a grey finish and DIY design, perfect for convenient and organized home storage.",
-
-  colors: ["#808080"],
-
-  sizes: ["Standard"],
-
-  bestSeller: true,
-
-  specifications: {
-    material: "Carbon Steel",
-    type: "Collapsible Wardrobe",
-    finishColor: "Grey",
-    assembly: "DIY (Do-It-Yourself)"
-  }
-  },
-    {
-id: 10,
-
-  name: "OnePlus Nord Buds 2r",
-
-  category: "Electronics",
-
-  brand: "OnePlus",
-
-  collection: "Tech Collection",
-
-  price: 1799,
-
-  oldPrice: 2299,
-
-  rating: 4.4,
-
-  reviews: 1850,
-
-  badge: "22% OFF",
-
-  image: "https://rukminim2.flixcart.com/image/1280/1280/xif0q/headphone/e/d/c/-original-imagtyp3ykzccjwj.jpeg?q=90",
-
-  description:
-    "True wireless earbuds with dual microphone and AI crystal clear calls, designed for comfortable everyday listening.",
-
-  colors: ["#777777"],
-
-  sizes: ["One Size"],
-
-  bestSeller: true
-  },
-
-    {
-    id: 11,
-     name: "Dell 16 Premium Laptop",
-  category: "Electronics ",
-  brand: "Dell",
-  collection: "Premium Tech Collection",
-  price: 149999,
-  oldPrice: 159999,
-  rating: 4.1,
-  reviews: 424,
-  badge: "PREMIUM",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2XE8NWV1dix_El-yZMFp11WPQ4ugiLNbMNIpIYFTlCA&s=10",
-   description: "Premium 16.3-inch laptop with Intel Core Ultra 7 processor, RTX 5050 graphics, 16GB LPDDR5X memory and 1TB NVMe SSD.",
-    colors: ["#c8c8c8"],
-  sizes: ["1TB SSD"],
+    description:
+      "Premium men's kurta with elegant design, comfortable fabric and a stylish ethnic look.",
+    colors: ["#1c1712", "#c99a63", "#f6efe4"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
     bestSeller: true,
   },
-{
+  {
+    id: 8,
+    name: "Godrej 1.5 Ton 4 Star Split Inverter AC",
+    category: "Appliances",
+    brand: "Godrej",
+    collection: "Home Appliances Collection",
+    price: 33990,
+    oldPrice: 50600,
+    rating: 4.5,
+    reviews: 1240,
+    badge: "33% OFF",
+    image:
+      "https://rukminim2.flixcart.com/image/1280/1280/xif0q/air-conditioner-new/k/f/3/-original-imahhve3qjt5rpsb.jpeg?q=90",
+    description:
+      "Godrej 1.5 Ton 4 Star Split Inverter AC with 5-in-1 convertible cooling, AI-powered technology, heavy-duty cooling up to 52°C and i-Sense technology.",
+    colors: ["#ffffff"],
+    sizes: ["1.5 Ton"],
+    bestSeller: true,
+  },
+  {
+    id: 9,
+    name: "Attache Carbon Steel Collapsible Wardrobe",
+    category: "Furniture",
+    brand: "Attache",
+    collection: "Home & Living Collection",
+    price: 721,
+    oldPrice: 3999,
+    rating: 4.3,
+    reviews: 850,
+    badge: "82% OFF",
+    image:
+      "https://rukminim2.flixcart.com/image/1280/1280/xif0q/collapsible-wardrobe/a/z/q/11-carbon-steel-51-3-at-3-door-grey-attache-grey-26-original-imahpz3cefxer64w.jpeg?q=90",
+    description:
+      "Carbon steel collapsible wardrobe with a grey finish and DIY design, perfect for convenient and organized home storage.",
+    colors: ["#808080"],
+    sizes: ["Standard"],
+    bestSeller: true,
+  },
+  {
+    id: 10,
+    name: "OnePlus Nord Buds 2r",
+    category: "Electronics",
+    brand: "OnePlus",
+    collection: "Tech Collection",
+    price: 1799,
+    oldPrice: 2299,
+    rating: 4.4,
+    reviews: 1850,
+    badge: "22% OFF",
+    image:
+      "https://rukminim2.flixcart.com/image/1280/1280/xif0q/headphone/e/d/c/-original-imagtyp3ykzccjwj.jpeg?q=90",
+    description:
+      "True wireless earbuds with dual microphone and AI crystal clear calls, designed for comfortable everyday listening.",
+    colors: ["#777777"],
+    sizes: ["One Size"],
+    bestSeller: true,
+  },
+  {
+    id: 11,
+    name: "Dell 16 Premium Laptop",
+    category: "Electronics",
+    brand: "Dell",
+    collection: "Premium Tech Collection",
+    price: 149999,
+    oldPrice: 159999,
+    rating: 4.1,
+    reviews: 424,
+    badge: "PREMIUM",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2XE8NWV1dix_El-yZMFp11WPQ4ugiLNbMNIpIYFTlCA&s=10",
+    description:
+      "Premium 16.3-inch laptop with Intel Core Ultra 7 processor, RTX 5050 graphics, 16GB LPDDR5X memory and 1TB NVMe SSD.",
+    colors: ["#c8c8c8"],
+    sizes: ["1TB SSD"],
+    bestSeller: true,
+  },
+  {
     id: 12,
     name: "Funtoos Octopus Reversible Soft Toy",
-
-  category: "Toys & Baby",
-
-  brand: "Funtoos",
-
-  collection: "Kids Collection",
-
-  price: 156,
-
-  oldPrice: 999,
-
-  rating: 4.5,
-
-  reviews: 1250,
-
-  badge: "84% OFF",
-  image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8CNLTpK39DHEpy_pA2AhrJWMbOIz-pf2ejZUjnniaQw&s=10",
-   description:
-    "Cute 20 cm reversible octopus soft toy with a sensory fidget design, perfect for kids and playful everyday fun.",
-
-  colors: ["#f5a6c8", "#8ecae6", "#ffd166"],
-
-  sizes: ["20 cm"],
-
-  bestSeller: true
+    category: "Toys",
+    brand: "Funtoos",
+    collection: "Kids Collection",
+    price: 156,
+    oldPrice: 999,
+    rating: 4.5,
+    reviews: 1250,
+    badge: "84% OFF",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8CNLTpK39DHEpy_pA2AhrJWMbOIz-pf2ejZUjnniaQw&s=10",
+    description:
+      "Cute 20 cm reversible octopus soft toy with a sensory fidget design, perfect for kids and playful everyday fun.",
+    colors: ["#f5a6c8", "#8ecae6", "#ffd166"],
+    sizes: ["20 cm"],
+    bestSeller: true,
   },
-
-     {
-      id: 13,
-   name: "iPhone 17 Pro Max",
-  category: "Mobiles",
-  brand: "Apple",
-  collection: "Premium Tech Collection",
-  price: 149999,
-  oldPrice: 159999,
-  rating: 4.9,
-  reviews: 3250,
-  badge: "NEW",
-  image: "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/apple/494741644/0/KOEsdSJnzU-w2UMH0w2JC-AppleiPhone17ProMax-MP-494741644-i-1-1200Wx1200H.jpeg",
-  description:
-    "Premium flagship smartphone with a stunning display, powerful performance and advanced camera system.",
-  colors: ["#1c1c1c", "#d4d2cb", "#f5f5f5"],
-  sizes: ["256GB", "512GB", "1TB"],
-
-  newArrival: true,
-
+  {
+    id: 13,
+    name: "iPhone 17 Pro Max",
+    category: "Mobiles",
+    brand: "Apple",
+    collection: "Premium Tech Collection",
+    price: 149999,
+    oldPrice: 159999,
+    rating: 4.9,
+    reviews: 3250,
+    badge: "NEW",
+    image:
+      "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/apple/494741644/0/KOEsdSJnzU-w2UMH0w2JC-AppleiPhone17ProMax-MP-494741644-i-1-1200Wx1200H.jpeg",
+    description:
+      "Premium flagship smartphone with a stunning display, powerful performance and advanced camera system.",
+    colors: ["#1c1c1c", "#d4d2cb", "#f5f5f5"],
+    sizes: ["256GB", "512GB", "1TB"],
+    newArrival: true,
   },
-  
   {
     id: 14,
     name: "Chunky Sneakers",
@@ -380,98 +285,61 @@ id: 10,
     sizes: ["7", "8", "9", "10", "11"],
     newArrival: true,
   },
-
-    {
+  {
     id: 15,
-   name: "Apple AirPods Pro 3",
-
-  category: "Electronics",
-
-  brand: "Apple",
-
-  collection: "Premium Tech Collection",
-
-  price: 23900,
-
-  oldPrice: 25900,
-
-  rating: 4.7,
-
-  reviews: 3200,
-
-  badge: "NEW",
-
-  image: "https://rukminim2.flixcart.com/image/1280/1280/xif0q/headphone/3/b/c/-original-imahftffyzcx5ksy.jpeg?q=90",
-
-  description:
-    "Premium Apple true wireless earbuds in white, designed for an immersive audio experience and comfortable everyday listening.",
-
-  colors: ["#ffffff"],
-
-  sizes: ["One Size"],
+    name: "Apple AirPods Pro 3",
+    category: "Electronics",
+    brand: "Apple",
+    collection: "Premium Tech Collection",
+    price: 23900,
+    oldPrice: 25900,
+    rating: 4.7,
+    reviews: 3200,
+    badge: "NEW",
+    image:
+      "https://rukminim2.flixcart.com/image/1280/1280/xif0q/headphone/3/b/c/-original-imahftffyzcx5ksy.jpeg?q=90",
+    description:
+      "Premium Apple true wireless earbuds in white, designed for an immersive audio experience and comfortable everyday listening.",
+    colors: ["#ffffff"],
+    sizes: ["One Size"],
     newArrival: true,
   },
-
   {
     id: 16,
     name: "SareeHB Woven Banarasi Satin Saree",
-
-  category: "Fashion",
-
-  brand: "SareeHB",
-
-  collection: "Luxury Accessories",
-
-  price: 517,
-
-  oldPrice: 4999,
-
-  rating: 4.5,
-
-  reviews: 1120,
-
-  badge: "NEW",
-
-  image: "https://rukminim2.flixcart.com/image/1280/1280/xif0q/sari/t/p/a/free-satinmaroon3-0-sareehb-unstitched-original-imahzydab2fxqgc2.jpeg?q=90",
-
-  description:
-    "Elegant woven Banarasi satin saree in a rich maroon shade, perfect for festive and traditional occasions.",
-
-  colors: ["#800000"],
-
-  sizes: ["Free Size"],
+    category: "Fashion",
+    brand: "SareeHB",
+    collection: "Luxury Accessories",
+    price: 517,
+    oldPrice: 4999,
+    rating: 4.5,
+    reviews: 1120,
+    badge: "NEW",
+    image:
+      "https://rukminim2.flixcart.com/image/1280/1280/xif0q/sari/t/p/a/free-satinmaroon3-0-sareehb-unstitched-original-imahzydab2fxqgc2.jpeg?q=90",
+    description:
+      "Elegant woven Banarasi satin saree in a rich maroon shade, perfect for festive and traditional occasions.",
+    colors: ["#800000"],
+    sizes: ["Free Size"],
     newArrival: true,
   },
-
-    {
+  {
     id: 17,
-   name: "Dior Sauvage Eau de Toilette",
-
-  category: "Beauty",
-
-  brand: "Dior",
-
-  collection: "Luxury Accessories",
-
-  price: 12400,
-
-  oldPrice: 14500,
-
-  rating: 4.7,
-
-  reviews: 37000,
-
-  badge: "NEW",
-
+    name: "Dior Sauvage Eau de Toilette",
+    category: "Beauty",
+    brand: "Dior",
+    collection: "Luxury Accessories",
+    price: 12400,
+    oldPrice: 14500,
+    rating: 4.7,
+    reviews: 37000,
+    badge: "NEW",
     image:
       "https://images.openai.com/thumbnails/url/MWnVSnicDclJDoIwFADQEyEJxBRIjEEmhxRECeqKSJmqCC39VeFUXsfb6Nu-76cBYMJS1bIjw8igLBTIO31WC7gCJTPSP1TR9IzRrl7yxf8sOyzMgCTuKbLD45SN1EPo1iU3F3OqO0arVPIxNBsDekXIFlcg7-sMl9rTIf3cZsUud_xVKuO39KPtgT6DfbiqAp1jX4A5mWzfHlGGG09L40vpjozPETfIQZviM1ZeP9myPzA",
     description:
-    "A fresh and sophisticated men's fragrance with a bold character, perfect for everyday wear and evening occasions.",
-
-  colors: ["#111111"],
-
-  sizes: ["100 ml"],
-
+      "A fresh and sophisticated men's fragrance with a bold character, perfect for everyday wear and evening occasions.",
+    colors: ["#111111"],
+    sizes: ["100 ml"],
     newArrival: true,
   },
   {
@@ -493,7 +361,6 @@ id: 10,
     sizes: ["One Size"],
     newArrival: true,
   },
-
   {
     id: 19,
     name: "Minimalist Wallet",
@@ -512,7 +379,6 @@ id: 10,
     sizes: ["One Size"],
     newArrival: true,
   },
-
   {
     id: 20,
     name: "Designer Hoodie",
@@ -532,7 +398,6 @@ id: 10,
     sizes: ["S", "M", "L", "XL"],
     newArrival: true,
   },
-
   {
     id: 21,
     name: "Airvolt X1 Runners",
@@ -550,7 +415,6 @@ id: 10,
     colors: ["#ffffff", "#1c1712"],
     sizes: ["7", "8", "9", "10", "11"],
   },
-
   {
     id: 22,
     name: "Aviator Sunglasses",
@@ -568,7 +432,6 @@ id: 10,
     colors: ["#1c1712", "#c99a63"],
     sizes: ["One Size"],
   },
-
   {
     id: 23,
     name: "Premium Tote Bag",
@@ -586,7 +449,6 @@ id: 10,
     colors: ["#3a2f24", "#1c1712"],
     sizes: ["One Size"],
   },
-
   {
     id: 24,
     name: "Wireless Earbuds Pro",
@@ -605,7 +467,6 @@ id: 10,
     colors: ["#ffffff", "#1c1712"],
     sizes: ["One Size"],
   },
-
   {
     id: 25,
     name: "Classic Denim Jacket",
@@ -622,7 +483,6 @@ id: 10,
     colors: ["#3a4a5a", "#1c1712"],
     sizes: ["S", "M", "L", "XL"],
   },
-
   {
     id: 26,
     name: "Runner Trainers",
@@ -639,7 +499,6 @@ id: 10,
     colors: ["#ffffff", "#8c5a2b"],
     sizes: ["7", "8", "9", "10"],
   },
-
   {
     id: 27,
     name: "Leather Belt",
@@ -656,7 +515,6 @@ id: 10,
     colors: ["#3a2f24", "#1c1712"],
     sizes: ["32", "34", "36", "38"],
   },
-
   {
     id: 28,
     name: "Bluetooth Speaker",
@@ -673,7 +531,6 @@ id: 10,
     colors: ["#1c1712"],
     sizes: ["One Size"],
   },
-
   {
     id: 29,
     name: "Signature Perfume",
@@ -691,7 +548,6 @@ id: 10,
     colors: ["#8c5a2b"],
     sizes: ["50ml", "100ml"],
   },
-
   {
     id: 30,
     name: "Casual Sneakers",
@@ -708,7 +564,6 @@ id: 10,
     colors: ["#ffffff", "#1c1712"],
     sizes: ["7", "8", "9", "10", "11"],
   },
-
   {
     id: 31,
     name: "Analog Watch",
@@ -725,7 +580,6 @@ id: 10,
     colors: ["#1c1712", "#c99a63"],
     sizes: ["One Size"],
   },
-
   {
     id: 32,
     name: "Leather Loafers",
@@ -744,10 +598,114 @@ id: 10,
   },
 ];
 
+let products = [...STATIC_PRODUCTS];
+
+/* -------------------- Public REST API Integration -------------------- */
+const FAKESTORE_API_URL = "https://fakestoreapi.com/products";
+
+function mapApiCategory(rawCat) {
+  const c = String(rawCat || "").toLowerCase();
+  if (c.includes("clothing")) return "Fashion";
+  if (c.includes("jewelery")) return "Accessories";
+  if (c.includes("electronics")) return "Electronics";
+  return "Fashion";
+}
+
+function normalizeApiProduct(item) {
+  const inrPrice = Math.max(499, Math.round(Number(item.price || 10) * 85));
+  const oldPrice = Math.round(inrPrice * 1.25);
+  const mappedCategory = mapApiCategory(item.category);
+
+  return {
+    id: 100 + Number(item.id),
+    name: item.title,
+    category: mappedCategory,
+    brand: "VENTRO Exclusive",
+    collection:
+      mappedCategory === "Electronics"
+        ? "Tech Collection"
+        : "Everyday Collection",
+    price: inrPrice,
+    oldPrice,
+    rating: item.rating?.rate || 4.5,
+    reviews: item.rating?.count || 120,
+    badge: Number(item.id) % 2 === 0 ? "TRENDING" : "FEATURED",
+    image: item.image,
+    description: item.description,
+    colors: ["#1c1c1c", "#8c5a2b"],
+    sizes: mappedCategory === "Fashion" ? ["S", "M", "L", "XL"] : ["One Size"],
+    bestSeller: Number(item.id) <= 4,
+    newArrival: Number(item.id) >= 5 && Number(item.id) <= 8,
+  };
+}
+
+function ensureApiStatusContainer() {
+  let box = $("#apiStatusBox");
+  if (!box && $("#bestSellersGrid")) {
+    $("#bestSellersGrid").insertAdjacentHTML(
+      "beforebegin",
+      '<div id="apiStatusBox" class="mb-4" aria-live="polite"></div>',
+    );
+    box = $("#apiStatusBox");
+  }
+  return box;
+}
+
+async function loadLiveProducts() {
+  const statusBox = ensureApiStatusContainer();
+  const bsGrid = $("#bestSellersGrid");
+  const naGrid = $("#newArrivalsGrid");
+
+  // 1. Loading State (shown only while fetching)
+  if (bsGrid) {
+    bsGrid.innerHTML = `
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-dark" role="status"></div>
+        <p class="text-muted mt-2 mb-0">Loading latest collection…</p>
+      </div>`;
+  }
+
+  try {
+    const response = await fetch(FAKESTORE_API_URL);
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+    const rawItems = await response.json();
+    const apiMapped = rawItems.map(normalizeApiProduct);
+
+    products = [...apiMapped, ...STATIC_PRODUCTS];
+
+    // 2. Success State: keep UI clean without developer banners
+    if (statusBox) {
+      statusBox.innerHTML = "";
+    }
+
+    renderBestSellers();
+    renderNewArrivals();
+  } catch (error) {
+    // 3. Error State + Retry Button (graceful fallback to curated catalog)
+    products = [...STATIC_PRODUCTS];
+    if (statusBox) {
+      statusBox.innerHTML = `
+        <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-2 mb-0" role="alert">
+          <span><i class="bi bi-wifi-off me-2"></i>Couldn't load the latest items right now. Showing curated catalog.</span>
+          <button type="button" class="btn btn-sm btn-dark" id="apiRetryBtn">
+            <i class="bi bi-arrow-clockwise"></i> Retry
+          </button>
+        </div>`;
+      $("#apiRetryBtn")?.addEventListener("click", loadLiveProducts);
+    }
+    if (bsGrid) renderBestSellers();
+    if (naGrid) renderNewArrivals();
+    console.error("Product catalog fetch failed:", error);
+  }
+}
+
 /* -------------------- Utilities -------------------- */
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const fmt = (n) => "₹" + n.toLocaleString("en-IN");
+const norm = (s) => String(s || "").trim().toLowerCase();
 const findProduct = (id) => products.find((p) => p.id === Number(id));
 
 function stars(rating) {
@@ -824,7 +782,7 @@ const heroSlides = [
     productPrice: "₹6,999",
     productImg:
       "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=900&q=80",
-    productId: 9,
+    productId: 21,
   },
   {
     badge: "NEW ARRIVAL",
@@ -944,7 +902,12 @@ function initHero() {
 /* -------------------- 3. Product Card Rendering -------------------- */
 function productCardHTML(p) {
   const isWished = wishlist.includes(p.id);
-  const badgeClass = p.badge === "NEW" ? "new" : p.badge === "HOT" ? "hot" : "";
+  const badgeClass =
+    p.badge === "NEW" || p.badge === "FEATURED"
+      ? "new"
+      : p.badge === "HOT" || p.badge === "TRENDING"
+        ? "hot"
+        : "";
   const badge = p.badge
     ? `<span class="card-badge ${badgeClass}">${p.badge}</span>`
     : "";
@@ -980,6 +943,7 @@ function productCardHTML(p) {
 }
 
 function renderProductGrid(container, list) {
+  if (!container) return false;
   if (!list.length) {
     container.innerHTML = "";
     return false;
@@ -992,7 +956,6 @@ function renderProductGrid(container, list) {
 function attachCardEvents(container) {
   container.querySelectorAll(".product-card").forEach((card) => {
     card.addEventListener("click", (e) => {
-      // Ignore clicks on inner buttons
       if (e.target.closest(".card-add") || e.target.closest(".wishlist-heart"))
         return;
       showProductDetails(card.dataset.id);
@@ -1148,7 +1111,16 @@ function renderCollections() {
 }
 
 /* -------------------- 6. Brands -------------------- */
-const brands = ["Nike", "Adidas", "Puma", "Fossil", "Casio", "Sony", "Bose"];
+const brands = [
+  "Nike",
+  "Adidas",
+  "Puma",
+  "Fossil",
+  "Casio",
+  "Sony",
+  "Bose",
+  "VENTRO Exclusive",
+];
 function renderBrands() {
   $("#brandRow").innerHTML = brands
     .map(
@@ -1219,10 +1191,11 @@ function filterBy(kind, value, label, presetList) {
   let list = presetList;
   if (!list) {
     if (kind === "category" || kind === "cat")
-      list = products.filter((p) => p.category === value);
-    else if (kind === "brand") list = products.filter((p) => p.brand === value);
+      list = products.filter((p) => norm(p.category) === norm(value));
+    else if (kind === "brand")
+      list = products.filter((p) => norm(p.brand) === norm(value));
     else if (kind === "collection")
-      list = products.filter((p) => p.collection === value);
+      list = products.filter((p) => norm(p.collection) === norm(value));
     else if (kind === "offers") list = products.filter((p) => p.oldPrice);
     else if (kind === "new")
       list = products.filter((p) => p.newArrival || p.badge === "NEW");
@@ -1250,15 +1223,13 @@ function filterBy(kind, value, label, presetList) {
   const has = renderProductGrid($("#filterGrid"), list);
   $("#emptyState").hidden = has;
   section.scrollIntoView({ behavior: "smooth", block: "start" });
-  // update active brand chip
   $$(".brand-chip").forEach((c) =>
     c.classList.toggle("active", kind === "brand" && c.dataset.brand === value),
   );
-  // update active cat chip
   $$(".cat-chip").forEach((c) =>
     c.classList.toggle(
       "active",
-      kind === "category" && c.dataset.cat === value,
+      kind === "category" && norm(c.dataset.cat) === norm(value),
     ),
   );
 }
@@ -1569,11 +1540,10 @@ function initNav() {
         filterBy("all", null, "All Products");
       } else {
         $("#filterResults").hidden = true;
-      } // let anchor scroll happen
+      }
     });
   });
 
-  // Footer / promo shortcuts
   $$("[data-filter-cat]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
@@ -1589,7 +1559,6 @@ function initNav() {
     document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
   });
 
-  // Search
   const input = $("#searchInput");
   input.addEventListener("input", () => {
     const q = input.value.trim();
@@ -1611,7 +1580,6 @@ function initNav() {
       $("#searchSuggest").classList.remove("show");
   });
 
-  // Nav icons
   $("#cartBtn").addEventListener("click", () =>
     bootstrap.Offcanvas.getOrCreateInstance($("#cartCanvas")).show(),
   );
@@ -1622,13 +1590,11 @@ function initNav() {
     bootstrap.Modal.getOrCreateInstance($("#accountModal")).show(),
   );
 
-  // Cart footer
   $("#clearCartBtn").addEventListener("click", clearCart);
   $("#checkoutBtn").addEventListener("click", () =>
     showToast("Checkout coming soon!", "success"),
   );
 
-  // Login form
   $("#loginForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const email = $("#loginEmail").value.trim();
@@ -1637,7 +1603,6 @@ function initNav() {
   });
   $("#logoutBtn").addEventListener("click", logout);
 
-  // Newsletter
   $("#newsletterForm").addEventListener("submit", (e) => {
     e.preventDefault();
     e.target.querySelector("input").value = "";
@@ -1648,7 +1613,6 @@ function initNav() {
 /* -------------------- Init -------------------- */
 function init() {
   loadState();
-  renderBestSellers();
   renderNewArrivals();
   renderCategoryGrid();
   renderCollections();
@@ -1660,5 +1624,6 @@ function init() {
   renderWishlist();
   updateBadges();
   updateAccountUI();
+  loadLiveProducts();
 }
 document.addEventListener("DOMContentLoaded", init);
